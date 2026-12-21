@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AnTaTime",
+        "description": "Home Assistant gleicht die Arbeitszeiten wie ein weiteres Gerät ab. In der App muss dafür die Synchronisation eingerichtet sein.",
+        "data": {
+          "url": "Sync-Server",
+          "code": "Sync-Code",
+          "server_key": "Server-Schlüssel"
+        },
+        "data_description": {
+          "url": "Adresse aus der App, z. B. antatime.de",
+          "code": "25 Zeichen, in der App unter Einstellungen → Synchronisation",
+          "server_key": "Nur nötig, wenn der Server einen verlangt"
+        }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "data": {
+          "url": "Sync-Server",
+          "code": "Sync-Code",
+          "server_key": "Server-Schlüssel"
+        },
+        "data_description": {
+          "url": "Adresse aus der App, z. B. antatime.de",
+          "code": "25 Zeichen, in der App unter Einstellungen → Synchronisation",
+          "server_key": "Nur nötig, wenn der Server einen verlangt"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zugangsdaten prüfen",
+        "description": "Der Sync-Server lässt Home Assistant nicht mehr herein, oder die Synchronisation wurde auf einem anderen Gerät beendet.",
+        "data": {
+          "url": "Sync-Server",
+          "code": "Sync-Code",
+          "server_key": "Server-Schlüssel"
+        },
+        "data_description": {
+          "url": "Adresse aus der App, z. B. antatime.de",
+          "code": "25 Zeichen, in der App unter Einstellungen → Synchronisation",
+          "server_key": "Nur nötig, wenn der Server einen verlangt"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Sync-Server",
+      "invalid_url": "Ungültige Adresse",
+      "invalid_code": "Kein gültiger Sync-Code (25 Zeichen)",
+      "invalid_server_key": "Kein gültiger Server-Schlüssel (52 Zeichen)",
+      "no_data": "Unter diesem Sync-Code gibt es keine Daten. Bitte auf Tippfehler prüfen.",
+      "key_required": "Der Server verlangt einen Server-Schlüssel",
+      "key_wrong": "Der Server-Schlüssel ist falsch",
+      "key_unused": "Der Server verwendet keinen Server-Schlüssel, bitte das Feld leeren",
+      "server_unverified": "Der Server konnte sich nicht ausweisen, bitte Adresse und Server-Schlüssel prüfen",
+      "server_full": "Der Server ist voll (maximale Anzahl an Nutzern erreicht)",
+      "quota": "Der Speicherplatz auf dem Server ist voll",
+      "deleted": "Die Synchronisation mit diesem Sync-Code wurde beendet"
+    },
+    "abort": {
+      "already_configured": "Dieser Sync-Code ist bereits eingerichtet",
+      "reauth_successful": "Die Zugangsdaten wurden aktualisiert",
+      "reconfigure_successful": "Die Zugangsdaten wurden aktualisiert"
+    }
+  },
+  "entity": {
+    "switch": {
+      "tracking": {
+        "name": "Zeiterfassung"
+      }
+    },
+    "select": {
+      "project": {
+        "name": "Projekt"
+      }
+    },
+    "sensor": {
+      "worked_today": {
+        "name": "Arbeitszeit heute"
+      },
+      "target_today": {
+        "name": "Soll heute"
+      },
+      "remaining_today": {
+        "name": "Verbleibend heute"
+      },
+      "finish": {
+        "name": "Feierabend"
+      },
+      "running_since": {
+        "name": "Läuft seit"
+      },
+      "paused_since": {
+        "name": "Pause seit"
+      },
+      "day_type": {
+        "name": "Tag",
+        "state": {
+          "workday": "Arbeitstag",
+          "weekend": "Arbeitsfrei",
+          "holiday": "Feiertag",
+          "vacation": "Urlaub",
+          "sick": "Krank",
+          "overtime": "Überstundenabbau",
+          "other": "Andere Abwesenheit"
+        },
+        "state_attributes": {
+          "holiday": {
+            "name": "Feiertag"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "sync_ended": {
+      "message": "Die Synchronisation wurde auf einem anderen Gerät beendet."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "select": { "project": { "default": "mdi:briefcase-outline" } },
+    "sensor": {
+      "day_type": {
+        "default": "mdi:calendar-today",
+        "state": {
+          "holiday": "mdi:party-popper",
+          "other": "mdi:calendar-remove",
+          "overtime": "mdi:calendar-clock",
+          "sick": "mdi:thermometer",
+          "vacation": "mdi:beach",
+          "weekend": "mdi:sofa",
+          "workday": "mdi:briefcase"
+        }
+      },
+      "finish": { "default": "mdi:home-clock-outline" },
+      "paused_since": { "default": "mdi:coffee-outline" },
+      "remaining_today": { "default": "mdi:timer-sand" },
+      "running_since": { "default": "mdi:clock-start" },
+      "target_today": { "default": "mdi:bullseye-arrow" },
+      "worked_today": { "default": "mdi:timer-outline" }
+    },
+    "switch": {
+      "tracking": {
+        "default": "mdi:play-circle-outline",
+        "state": { "on": "mdi:pause-circle-outline" }
+      }
+    }
+  }
+}

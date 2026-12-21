@@ -1,0 +1,120 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AnTaTime",
+        "description": "Home Assistant syncs your working time like another device. Synchronisation must be set up in the app.",
+        "data": {
+          "url": "Sync server",
+          "code": "Sync code",
+          "server_key": "Server key"
+        },
+        "data_description": {
+          "url": "Address from the app, e.g. antatime.de",
+          "code": "25 characters, in the app under Settings → Synchronisation",
+          "server_key": "Only needed if the server requires one"
+        }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "data": {
+          "url": "Sync server",
+          "code": "Sync code",
+          "server_key": "Server key"
+        },
+        "data_description": {
+          "url": "Address from the app, e.g. antatime.de",
+          "code": "25 characters, in the app under Settings → Synchronisation",
+          "server_key": "Only needed if the server requires one"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Check credentials",
+        "description": "The sync server no longer accepts Home Assistant, or synchronisation was ended on another device.",
+        "data": {
+          "url": "Sync server",
+          "code": "Sync code",
+          "server_key": "Server key"
+        },
+        "data_description": {
+          "url": "Address from the app, e.g. antatime.de",
+          "code": "25 characters, in the app under Settings → Synchronisation",
+          "server_key": "Only needed if the server requires one"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the sync server",
+      "invalid_url": "Invalid address",
+      "invalid_code": "Not a valid sync code (25 characters)",
+      "invalid_server_key": "Not a valid server key (52 characters)",
+      "no_data": "There is no data for this sync code. Please check for typos.",
+      "key_required": "The server requires a server key",
+      "key_wrong": "The server key is wrong",
+      "key_unused": "The server does not use a server key, please clear the field",
+      "server_unverified": "The server could not prove its identity, please check the address and server key",
+      "server_full": "The server is full (maximum number of users reached)",
+      "quota": "The storage on the server is full",
+      "deleted": "Synchronisation with this sync code was ended"
+    },
+    "abort": {
+      "already_configured": "This sync code is already set up",
+      "reauth_successful": "The credentials were updated",
+      "reconfigure_successful": "The credentials were updated"
+    }
+  },
+  "entity": {
+    "switch": {
+      "tracking": {
+        "name": "Time tracking"
+      }
+    },
+    "select": {
+      "project": {
+        "name": "Project"
+      }
+    },
+    "sensor": {
+      "worked_today": {
+        "name": "Worked today"
+      },
+      "target_today": {
+        "name": "Target today"
+      },
+      "remaining_today": {
+        "name": "Remaining today"
+      },
+      "finish": {
+        "name": "Finish time"
+      },
+      "running_since": {
+        "name": "Running since"
+      },
+      "paused_since": {
+        "name": "Paused since"
+      },
+      "day_type": {
+        "name": "Day",
+        "state": {
+          "workday": "Workday",
+          "weekend": "Day off",
+          "holiday": "Public holiday",
+          "vacation": "Vacation",
+          "sick": "Sick",
+          "overtime": "Time off in lieu",
+          "other": "Other absence"
+        },
+        "state_attributes": {
+          "holiday": {
+            "name": "Public holiday"
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "sync_ended": {
+      "message": "Synchronisation was ended on another device."
+    }
+  }
+}
